@@ -1,0 +1,370 @@
+/* Salone Bites - index.css
+   Styles for index.html (Home page).
+   This file contains everything the page needs: the shared look (colours, header, footer)
+   and the styles for this page's own sections. */
+
+/* Colour variables: change a colour here and it updates everywhere */
+:root {
+  --blue: #2a4a9a;
+  --blue-dark: #1f3a7e;
+  --beige: #e8dfcc;
+  --beige-light: #f6f2e9;
+  --orange: #e8892b;
+  --orange-dark: #c8711a;
+  --text: #222222;
+  --text-soft: #555555;
+  --white: #ffffff;
+}
+
+/* Reset: removes default spacing and includes padding in element widths */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+ul { list-style: none; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Container: centres the content and limits its width */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header: blue bar with logo on the left and navigation on the right */
+.site-header {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.main-nav ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+.main-nav a { padding: 4px 0; border-bottom: 2px solid transparent; }
+
+/* Orange underline shows the hovered link and the current page */
+.main-nav a:hover, .main-nav a[aria-current="page"] { border-bottom-color: var(--orange); }
+
+/* Buttons: orange call-to-action button with a darker colour on hover */
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 26px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.btn:hover { background: var(--orange-dark); }
+
+/* Hero: two columns (text and image) on desktop */
+.hero { background: var(--beige-light); padding: 56px 0; }
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-text h1 { font-size: 2.4rem; line-height: 1.2; color: var(--blue); margin-bottom: 16px; }
+
+.hero-text p { color: var(--text-soft); margin-bottom: 24px; max-width: 460px; }
+
+/* object-fit: cover fills the box without stretching the photo */
+.hero-image { width: 100%; height: 300px; object-fit: cover; border-radius: 6px; }
+
+/* Sections: spacing and headings for each content block */
+.section { padding: 48px 0; }
+
+.section-alt { background: var(--beige-light); }
+
+.section-title {
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue);
+  margin-bottom: 24px;
+}
+
+/* Cards: three columns of dish and restaurant cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid #d8d2c2;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+/* object-fit: cover crops the photo to fill the box without stretching it */
+.card-image { width: 100%; height: 200px; object-fit: cover; border-radius: 4px; margin-bottom: 12px; }
+
+.card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+
+.card p { font-size: 0.92rem; color: var(--text-soft); }
+
+/* Footer: blue bar with logo and links */
+.site-footer { background: var(--blue); color: var(--white); padding: 22px 0; }
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-footer ul { display: flex; gap: 22px; }
+
+.site-footer a:hover { text-decoration: underline; }
+
+/* Keyboard focus: visible outline for people who navigate with the Tab key */
+a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Tablet (900px and below): cards change to two columns */
+@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Phone (640px and below): everything stacks in a single column */
+@media (max-width: 640px) {
+  .header-inner, .footer-inner { flex-direction: column; text-align: center; }
+
+  .main-nav ul, .site-footer ul { justify-content: center; }
+
+  .hero { padding: 36px 0; }
+
+  .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+
+  .hero-text h1 { font-size: 1.9rem; }
+
+  .hero-image { height: 200px; }
+
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* Mobile menu button: hidden on larger screens and when JavaScript is off */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--white);
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  /* Header: logo and menu button on one row, menu opens below */
+  .header-inner { flex-direction: row; text-align: left; }
+
+  .js .nav-toggle { display: block; }
+
+  .js .main-nav { display: none; width: 100%; }
+
+  .js .main-nav.open { display: block; }
+
+  .js .main-nav ul { flex-direction: column; gap: 4px; padding: 8px 0; }
+
+  .js .main-nav a { display: block; padding: 8px 0; }
+}
+
+/* "View details" link at the bottom of a card */
+.card-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: var(--blue);
+  border-bottom: 2px solid var(--orange);
+}
+
+.card-link:hover { color: var(--orange-dark); }
+
+/* Modern system font */
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+/* Header: stays at the top while scrolling */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.logo { letter-spacing: 2px; }
+
+.main-nav a { font-weight: 500; transition: border-color 0.2s, opacity 0.2s; }
+
+.main-nav a:hover { opacity: 0.85; }
+
+/* Buttons */
+.btn {
+  border: 0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(232, 137, 43, 0.35);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(232, 137, 43, 0.45); }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, var(--beige-light) 0%, #fdfbf6 60%, var(--white) 100%); padding: 72px 0; }
+
+.hero-text h1 { font-size: 3rem; letter-spacing: -0.5px; }
+
+.hero-text p { font-size: 1.1rem; }
+
+.hero-image { border-radius: 16px; height: 340px; box-shadow: 0 18px 40px rgba(31, 58, 126, 0.25); }
+
+/* Section headings get a short orange line */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--orange);
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+/* Cards: rounded, soft shadow, lift on hover */
+.card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+
+.card-image { border-radius: 10px; }
+
+.card h3 { font-size: 1.1rem; }
+
+/* Card links look like small buttons */
+.card-link {
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  color: var(--blue);
+  transition: background 0.2s, color 0.2s;
+}
+
+.card-link:hover { background: var(--blue); color: var(--white); }
+
+/* Footer */
+.site-footer { border-top: 4px solid var(--orange); }
+
+/* Scroll animation (js/main.js adds these classes) */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* Cards keep their quick hover lift after they have appeared */
+.js .card.reveal.visible { transition: opacity 0.6s ease, transform 0.25s, box-shadow 0.25s; }
+
+/* Details pop-up on the Home page */
+.details-dialog {
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  width: min(92vw, 520px);
+  max-height: 90vh;
+  overflow: auto;
+  margin: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.details-dialog::backdrop { background: rgba(10, 20, 50, 0.6); }
+
+.details-dialog img { width: 100%; height: 260px; object-fit: cover; }
+
+.dialog-body { padding: 22px 26px 28px; }
+
+.dialog-body h2 { color: var(--blue); margin-bottom: 8px; }
+
+.dialog-body p { color: var(--text-soft); margin-bottom: 16px; }
+
+.dialog-meta { font-size: 0.85rem; font-weight: bold; color: var(--orange-dark) !important; }
+
+.dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close:hover { background: var(--white); }
+
+/* Phone adjustments for the polish */
+@media (max-width: 640px) {
+  .hero { padding: 40px 0; }
+
+  .hero-text h1 { font-size: 2.1rem; }
+
+  .hero-image { height: 220px; }
+
+  .details-dialog img { height: 200px; }
+}
+
+/* People who prefer no animation get no movement */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+
+  .card:hover, .btn:hover { transform: none; }
+}
+
+/* Cards: the link always sits at the bottom, so the buttons line up in a row */
+.card { display: flex; flex-direction: column; }
+
+.card-link { margin-top: auto; align-self: flex-start; }
+
+.card p { margin-bottom: 14px; }
