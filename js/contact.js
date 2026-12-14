@@ -6,6 +6,7 @@ const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
 const messageInput = document.getElementById("message");
 const successMessage = document.getElementById("form-success");
+const failedMessage = document.getElementById("form-failed");
 
 // Turn off the browser's own pop-up messages, because the messages below are used instead
 form.noValidate = true;
@@ -81,12 +82,38 @@ form.addEventListener("submit", function (event) {
   const messageOk = validateMessage();
 
   if (nameOk && emailOk && messageOk) {
-    // There is no server yet, so the message is not really sent
-    successMessage.hidden = false;
-    successMessage.scrollIntoView({ behavior: "smooth", block: "center" }); // make sure it is seen on a phone
-    form.reset();
+    // Send the message to Formspree (it forwards it to our email)
+    const sendButton = form.querySelector("button[type='submit']");
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+    successMessage.hidden = true;
+    failedMessage.hidden = true;
+
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { "Accept": "application/json" }
+    })
+      .then(function (response) {
+        if (response.ok) {
+          successMessage.hidden = false;
+          successMessage.scrollIntoView({ behavior: "smooth", block: "center" }); // make sure it is seen on a phone
+          form.reset();
+        } else {
+          failedMessage.hidden = false;
+        }
+      })
+      .catch(function () {
+        // No internet or Formspree could not be reached
+        failedMessage.hidden = false;
+      })
+      .finally(function () {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send message";
+      });
   } else {
     successMessage.hidden = true;
+    failedMessage.hidden = true;
     // Move the cursor to the first field with a mistake
     form.querySelector(".invalid").focus();
   }
