@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page settings: character set and mobile-friendly scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and filter Sierra Leonean dishes and restaurants.">
+  <title>Salone Bites - Explore Food</title>
+  <!-- Links the external stylesheet -->
+  <link rel="stylesheet" href="css/explore.css">
+  <!-- JavaScript files (defer = run after the page has loaded) -->
+  <script src="js/main.js" defer></script>
+  <script src="js/explore.js" defer></script>
+</head>
+<body>
+
+  <!-- Header: logo, menu button (phones only) and main navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Salone Bites</a>
+      <!-- Menu button: shown on phones, opened and closed by js/main.js -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <!-- aria-current marks the page the visitor is on -->
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="explore.html" aria-current="page">Explore</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="page-title">Explore Food</h1>
+        <p class="lead">Find local dishes and restaurants.</p>
+
+        <!-- Search form: the results update while typing (js/explore.js) -->
+        <form class="search-form" role="search" onsubmit="return false">
+          <label for="search" class="visually-hidden">Search for a dish, restaurant or location</label>
+          <input type="search" id="search" placeholder="Search for a dish, restaurant or location...">
+          <button type="button" class="btn" id="clear-search">Clear</button>
+        </form>
+
+        <!-- Category tabs -->
+        <div class="tabs" role="group" aria-label="Food categories">
+          <button type="button" class="tab active" data-category="all" aria-pressed="true">All</button>
+          <button type="button" class="tab" data-category="rice" aria-pressed="false">Rice</button>
+          <button type="button" class="tab" data-category="soups" aria-pressed="false">Soups</button>
+          <button type="button" class="tab" data-category="grilled" aria-pressed="false">Grilled</button>
+        </div>
+
+        <div class="explore-layout">
+          <!-- Filters: cuisine type and location -->
+          <aside class="filters" aria-label="Filters">
+            <h2>Filters</h2>
+            <fieldset>
+              <legend>Cuisine type</legend>
+              <label><input type="checkbox" name="cuisine" value="traditional"> Traditional</label>
+              <label><input type="checkbox" name="cuisine" value="seafood"> Seafood</label>
+              <label><input type="checkbox" name="cuisine" value="vegetarian"> Vegetarian</label>
+              <label><input type="checkbox" name="cuisine" value="meat"> Meat</label>
+            </fieldset>
+            <fieldset>
+              <legend>Location</legend>
+              <label><input type="checkbox" name="location" value="freetown"> Freetown</label>
+              <label><input type="checkbox" name="location" value="aberdeen"> Aberdeen</label>
+              <label><input type="checkbox" name="location" value="lumley"> Lumley</label>
+            </fieldset>
+          </aside>
+
+          <!-- Food results -->
+          <div class="results">
+            <h2>Food results</h2>
+            <!-- aria-live makes screen readers announce the new count -->
+            <p id="result-count" aria-live="polite"></p>
+            <div class="card-grid results-grid" id="food-grid">
+          <article class="card food-card" data-category="rice" data-cuisine="traditional" data-location="freetown">
+            <img class="card-image" src="images/jollof-rice.jpg" alt="Jollof Rice" loading="lazy">
+            <h3>Jollof Rice</h3>
+            <p class="food-meta">Tasty Bites &middot; Freetown</p>
+            <p>Rice cooked in a rich tomato and pepper sauce.</p>
+          </article>
+          <article class="card food-card" data-category="soups" data-cuisine="traditional meat" data-location="freetown">
+            <img class="card-image" src="images/cassava-leaf.jpg" alt="Cassava Leaf" loading="lazy">
+            <h3>Cassava Leaf</h3>
+            <p class="food-meta">Krio Kitchen &middot; Freetown</p>
+            <p>Pounded cassava leaves stewed with palm oil.</p>
+          </article>
+          <article class="card food-card" data-category="soups" data-cuisine="traditional meat" data-location="lumley">
+            <img class="card-image" src="images/groundnut-stew.jpg" alt="Groundnut Stew" loading="lazy">
+            <h3>Groundnut Stew</h3>
+            <p class="food-meta">The Mango Tree &middot; Lumley</p>
+            <p>A thick, savoury stew made with groundnuts.</p>
+          </article>
+          <article class="card food-card" data-category="grilled" data-cuisine="seafood" data-location="aberdeen">
+            <div class="card-image placeholder" role="img" aria-label="Grilled Fish (photo coming soon)"></div>
+            <h3>Grilled Fish</h3>
+            <p class="food-meta">The Mango Tree &middot; Aberdeen</p>
+            <p>Fresh fish grilled over charcoal with pepper sauce.</p>
+          </article>
+          <article class="card food-card" data-category="soups" data-cuisine="traditional meat" data-location="freetown">
+            <div class="card-image placeholder" role="img" aria-label="Pepper Soup (photo coming soon)"></div>
+            <h3>Pepper Soup</h3>
+            <p class="food-meta">Krio Kitchen &middot; Freetown</p>
+            <p>A hot, spicy soup, often made with fish or meat.</p>
+          </article>
+          <article class="card food-card" data-category="rice" data-cuisine="vegetarian" data-location="lumley">
+            <div class="card-image placeholder" role="img" aria-label="Vegetable Fried Rice (photo coming soon)"></div>
+            <h3>Vegetable Fried Rice</h3>
+            <p class="food-meta">Tasty Bites &middot; Lumley</p>
+            <p>Rice fried with mixed vegetables.</p>
+          </article>
+          <article class="card food-card" data-category="grilled" data-cuisine="meat" data-location="aberdeen">
+            <div class="card-image placeholder" role="img" aria-label="Grilled Chicken (photo coming soon)"></div>
+            <h3>Grilled Chicken</h3>
+            <p class="food-meta">Tasty Bites &middot; Aberdeen</p>
+            <p>Marinated chicken grilled until golden.</p>
+          </article>
+          <article class="card food-card" data-category="grilled" data-cuisine="seafood" data-location="lumley">
+            <div class="card-image placeholder" role="img" aria-label="Fried Prawns (photo coming soon)"></div>
+            <h3>Fried Prawns</h3>
+            <p class="food-meta">The Mango Tree &middot; Lumley</p>
+            <p>Prawns fried with garlic and herbs.</p>
+          </article>
+            </div>
+            <p id="no-results" class="no-results" hidden>No dishes match your search. Try different words or clear the filters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: logo and footer links (same on every page) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">Salone Bites</a>
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html#location">Location</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
