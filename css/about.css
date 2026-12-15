@@ -1,0 +1,254 @@
+/* Salone Bites - about.css
+   Styles for about.html (About page).
+   This file contains everything the page needs: the shared look (colours, header, footer)
+   and the styles for this page's own sections. */
+
+/* Colour variables: change a colour here and it updates everywhere */
+:root {
+  --blue: #2a4a9a;
+  --blue-dark: #1f3a7e;
+  --beige: #e8dfcc;
+  --beige-light: #f6f2e9;
+  --orange: #e8892b;
+  --orange-dark: #c8711a;
+  --text: #222222;
+  --text-soft: #555555;
+  --white: #ffffff;
+}
+
+/* Reset: removes default spacing and includes padding in element widths */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+ul { list-style: none; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Container: centres the content and limits its width */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header: blue bar with logo on the left and navigation on the right */
+.site-header {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.main-nav ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+.main-nav a { padding: 4px 0; border-bottom: 2px solid transparent; }
+
+/* Orange underline shows the hovered link and the current page */
+.main-nav a:hover, .main-nav a[aria-current="page"] { border-bottom-color: var(--orange); }
+
+/* Sections: spacing and headings for each content block */
+.section { padding: 48px 0; }
+
+.section-alt { background: var(--beige-light); }
+
+.section-title {
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue);
+  margin-bottom: 24px;
+}
+
+/* Cards: three columns of dish and restaurant cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid #d8d2c2;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+
+.card p { font-size: 0.92rem; color: var(--text-soft); }
+
+/* Footer: blue bar with logo and links */
+.site-footer { background: var(--blue); color: var(--white); padding: 22px 0; }
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-footer ul { display: flex; gap: 22px; }
+
+.site-footer a:hover { text-decoration: underline; }
+
+/* Keyboard focus: visible outline for people who navigate with the Tab key */
+a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Tablet (900px and below): cards change to two columns */
+@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Phone (640px and below): everything stacks in a single column */
+@media (max-width: 640px) {
+  .header-inner, .footer-inner { flex-direction: column; text-align: center; }
+
+  .main-nav ul, .site-footer ul { justify-content: center; }
+
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+/* Page titles and general text */
+.page-title { font-size: 2rem; color: var(--blue); margin-bottom: 16px; }
+
+.section p + p { margin-top: 12px; }
+
+/* Split layout: text beside an image (About page) */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.split-image { width: 100%; height: 280px; object-fit: cover; border-radius: 6px; }
+
+.split-reverse .split-image { order: -1; }
+
+/* Horizontal divider line (About page) */
+.divider { border: 0; border-top: 3px solid var(--blue); max-width: 1060px; margin: 0 auto; }
+
+button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* Mobile menu button: hidden on larger screens and when JavaScript is off */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--white);
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .split { grid-template-columns: 1fr; }
+
+  .split-reverse .split-image { order: 0; }
+
+  .split-image { height: 200px; }
+
+  /* Header: logo and menu button on one row, menu opens below */
+  .header-inner { flex-direction: row; text-align: left; }
+
+  .js .nav-toggle { display: block; }
+
+  .js .main-nav { display: none; width: 100%; }
+
+  .js .main-nav.open { display: block; }
+
+  .js .main-nav ul { flex-direction: column; gap: 4px; padding: 8px 0; }
+
+  .js .main-nav a { display: block; padding: 8px 0; }
+}
+
+/* Modern system font */
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+/* Header: stays at the top while scrolling */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.logo { letter-spacing: 2px; }
+
+.main-nav a { font-weight: 500; transition: border-color 0.2s, opacity 0.2s; }
+
+.main-nav a:hover { opacity: 0.85; }
+
+/* Section headings get a short orange line */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--orange);
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+/* Cards: rounded, soft shadow, lift on hover */
+.card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+
+.card h3 { font-size: 1.1rem; }
+
+/* Footer */
+.site-footer { border-top: 4px solid var(--orange); }
+
+/* Scroll animation (js/main.js adds these classes) */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* Cards keep their quick hover lift after they have appeared */
+.js .card.reveal.visible { transition: opacity 0.6s ease, transform 0.25s, box-shadow 0.25s; }
+
+/* People who prefer no animation get no movement */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+
+  .card:hover { transform: none; }
+}
+
+/* Cards: the link always sits at the bottom, so the buttons line up in a row */
+.card { display: flex; flex-direction: column; }
+
+.card p { margin-bottom: 14px; }
