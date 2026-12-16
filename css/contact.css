@@ -271,3 +271,8 @@ body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neu
 
   .btn:hover { transform: none; }
 }
+
+/* Logo: icon next to the name, in the header and the footer */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+
+.logo img { width: 40px; height: 40px; }
