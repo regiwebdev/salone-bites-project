@@ -5,7 +5,7 @@
 DCOMP 204 Web Design, Final Project (Limkokwing University of Creative Technology, Sierra Leone)
 
 - **Live website:** https://salonebites.netlify.app
-- **Figma prototype:** https://www.figma.com/proto/CpVlpMO2UyQQP67lAHNi7t/Salone-Bites?node-id=0-1&t=6BP1C6iKalr8zgIt-1
+- **Figma prototype:** https://www.figma.com/design/t22q5sZ7QYPlQ92WhmdHN1/Salone-Bites--Copy---Copy-?node-id=0-1&t=sCKCCO9S89aUixzV-1
 
 ---
 
